@@ -5,7 +5,7 @@ description: "Review a pull request or branch diff against requirements, project
 
 # Review PR
 
-Deliver a thorough, actionable human-facing pull request review ordered by user impact. For pure executable adversarial bug hunting, run [interrogate](../interrogate/SKILL.md).
+Deliver a thorough, actionable human-facing pull request review ordered by user impact. For pure executable adversarial bug hunting, run `interrogate`.
 
 ## 1. Establish scope & intent
 

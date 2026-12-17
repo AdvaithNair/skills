@@ -36,11 +36,11 @@ Maintain **one** source of truth in `AGENTS.md`:
 
 ## 3. Identify missing mechanical guardrails
 
-List high-impact rules that should be enforced in code/tooling instead of prose (strict TypeScript/mypy/ruff/eslint rules, import-boundary checks, pre-commit or CI checks). Offer to wire them or run [harden-repo](../harden-repo/SKILL.md) as a follow-up.
+List high-impact rules that should be enforced in code/tooling instead of prose (strict TypeScript/mypy/ruff/eslint rules, import-boundary checks, pre-commit or CI checks). Offer to wire them or run `harden-repo` as a follow-up.
 
 ## 4. Recommend project-local skills (don't over-install)
 
-- If the app has a runnable UI, CLI, or API and no local verification harness, offer to generate one with [verify-app](../verify-app/SKILL.md).
+- If the app has a runnable UI, CLI, or API and no local verification harness, offer to generate one with `verify-app`.
 - Recommend only stack-specific skills that truly match this repo (for example, React/Next.js, Postgres/Supabase, framework-specific rules) as project-local skills rather than bloating global config.
 
 ## Reply

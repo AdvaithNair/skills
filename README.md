@@ -1,6 +1,6 @@
 # Advaith's Skills
 
-A collection of 35 portable Agent Skills and a short always-on baseline I use for development across Claude Code, Codex, and Cursor. Designed so you can build normally and let the agent automatically pull in the right discipline, verification, and domain checks with no build step.
+A collection of 35 portable Agent Skills and a short always-on baseline I use for development across Claude Code, Codex, Cursor, and Antigravity. Designed so you can build normally and let the agent automatically pull in the right discipline, verification, and domain checks with no build step.
 
 ## How the three tiers work
 
@@ -21,18 +21,23 @@ Run from the repository root for whichever tool(s) you use:
 mkdir -p ~/.claude/skills && ln -sfn "$PWD"/skills/* ~/.claude/skills/
 
 # Codex
-mkdir -p ~/.codex/skills && ln -sfn "$PWD"/skills/* ~/.codex/skills/
+mkdir -p ~/.agents/skills && ln -sfn "$PWD"/skills/* ~/.agents/skills/
 
 # Cursor
 mkdir -p ~/.cursor/skills && ln -sfn "$PWD"/skills/* ~/.cursor/skills/
+
+# Antigravity
+mkdir -p ~/.gemini/config/skills && ln -sfn "$PWD"/skills/* ~/.gemini/config/skills/
 ```
 
 ### Option B: Skillshare (multi-tool sync)
 
 ```sh
 brew install skillshare
-skillshare init --source "$PWD/skills" --targets codex,claude,cursor \
+skillshare init --source "$PWD/skills" --targets codex,claude \
   --mode merge --no-copy --no-git --no-skill
+# Optional: add Antigravity (Cursor already reads ~/.claude/skills and ~/.agents/skills)
+mkdir -p ~/.gemini/config/skills && skillshare target add antigravity ~/.gemini/config/skills
 skillshare sync --dry-run && skillshare sync
 ```
 
@@ -40,19 +45,19 @@ Keep only the tools you use in `--targets`.
 
 ### Option C: Per-project install (single repo only)
 
-To keep skills scoped to one repository instead of installing globally, run from your target project root (replace `/path/to/ai-workflows` with your clone path):
+To keep skills scoped to one repository instead of installing globally, run from your target project root (replace `/path/to/skills` with your clone path):
 
 ```sh
-# Direct symlink (Claude Code, Codex, Cursor)
-mkdir -p .claude/skills && ln -sfn /path/to/ai-workflows/skills/* .claude/skills/
-mkdir -p .agents/skills && ln -sfn /path/to/ai-workflows/skills/* .agents/skills/
-mkdir -p .cursor/skills && ln -sfn /path/to/ai-workflows/skills/* .cursor/skills/
+# Direct symlink (Claude Code, Codex & Antigravity, Cursor)
+mkdir -p .claude/skills && ln -sfn /path/to/skills/skills/* .claude/skills/
+mkdir -p .agents/skills && ln -sfn /path/to/skills/skills/* .agents/skills/
+mkdir -p .cursor/skills && ln -sfn /path/to/skills/skills/* .cursor/skills/
 ```
 
 Or with Skillshare project mode:
 
 ```sh
-skillshare init -p --source /path/to/ai-workflows/skills --targets codex,claude,cursor \
+skillshare init -p --source /path/to/skills/skills --targets codex,claude,cursor \
   --mode merge --no-copy --no-git --no-skill
 skillshare sync -p
 ```
@@ -61,7 +66,7 @@ Tip: add `.claude/skills/`, `.agents/skills/`, and `.cursor/skills/` to your pro
 
 ### Install the always-on baseline (recommended)
 
-Copy the snippet in [global-instructions.md](global-instructions.md) into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or Cursor User Rules (or append it to your project's root `AGENTS.md` for a repo-only setup). This gives you compact replies and universal verification defaults on every prompt.
+Copy the snippet in [global-instructions.md](global-instructions.md) into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/GEMINI.md`, or Cursor User Rules (or append it to your project's root `AGENTS.md` for a repo-only setup). This gives you compact replies and universal verification defaults on every prompt.
 
 ## First 2 minutes in any repo
 

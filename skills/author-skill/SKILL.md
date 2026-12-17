@@ -26,11 +26,11 @@ Create a new skill, tighten an existing skill, or mine the current conversation 
 
 ### 3. Cross-harness portability check (Claude Code, Codex, Cursor)
 - Never hardcode one tool's proprietary names (`cursor-team-kit`, `Bugbot`, `Automations`, `pstack-models.mdc`, `Task` vs `Agent`, unregistered custom `subagent_type`s). Describe capabilities portably (subagents, isolated worktrees, cross-model reviewers when supported, local scripts/harnesses).
-- Reference sibling skills with relative `../<name>/SKILL.md` and internal files with relative paths (`references/...`, `scripts/...`). Confirm every link exists and every script is executable.
+- Reference sibling skills by name (e.g. `` `arena` ``, `` `open-pr` ``) so skills stay self-contained without escaping their root directory; reference internal files with relative paths (`references/...`, `scripts/...`). Confirm every internal link exists and every script is executable.
 
 ### 4. Validate (and eval if high-stakes)
 - Verify frontmatter parses cleanly, every referenced file/link resolves, and any bundled script runs and passes its tests.
-- For high-impact skill changes where regressions matter, test blind via [eval](../eval/SKILL.md).
+- For high-impact skill changes where regressions matter, test blind via `eval`.
 
 ---
 

@@ -23,10 +23,10 @@ Find what a change could break outside the diff before it ships. Listing direct 
    - Pinned dependency internals and local patches.
    - Execution ordering: microtasks, async races, unmount/teardown, retries, idempotency.
    - Untyped boundaries: JSON/API payloads, DB columns/migrations/stored records, queues, caches, feature flags, cross-language consumers, and code three hops downstream.
-   - If schemas, stored data, or wire formats change, also check [safe-migration](../safe-migration/SKILL.md).
+   - If schemas, stored data, or wire formats change, also check `safe-migration`.
 4. **Separate confirmed risks from cleared checks.** Cite exact `file:line` for every risk with realistic likelihood and impact. Never fabricate callers or APIs.
 5. **Prove the load-bearing fact with runnable code.** Write and run a small verification script or test against the real code and paste verbatim output. If you cannot prove it, mark it **UNPROVEN**.
-6. For wide or high-stakes changes, consider running [arena](../arena/SKILL.md) or [interrogate](../interrogate/SKILL.md) so a second model probes independent failure paths.
+6. For wide or high-stakes changes, consider running `arena` or `interrogate` so a second model probes independent failure paths.
 
 ## Reply
 

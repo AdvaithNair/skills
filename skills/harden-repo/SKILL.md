@@ -26,7 +26,7 @@ Keep the repository self-enforcing and its agent-facing prose minimal. Assume ev
    - *Mechanically enforceable* → convert into types, lints, or tests, prove the new check catches a real violation, then **delete the replaced prose completely**.
    - *Operational/security/risk guardrail* → **keep** until real enforcing code exists and passes verification.
    - *Irreducible judgment call* → keep concise, and move task-specific judgment calls out of always-on root files into on-demand skills or path-scoped rules.
-3. **Optional blinded ablation.** When large chunks of surviving prose remain controversial, validate whether they actually improve outputs using [eval](../eval/SKILL.md) and delete anything that fails the pre-registered bar.
+3. **Optional blinded ablation.** When large chunks of surviving prose remain controversial, validate whether they actually improve outputs using `eval` and delete anything that fails the pre-registered bar.
 
 ## Reply
 

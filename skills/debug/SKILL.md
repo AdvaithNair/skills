@@ -23,7 +23,7 @@ Be scientific. Every code change must trace directly to runtime evidence. Specul
 
 ## 3. Binary-search the root cause
 
-- Seed candidate hypotheses by tracing the affected path and checking regression history via [why](../why/SKILL.md) (or `git bisect` when a known-good commit exists).
+- Seed candidate hypotheses by tracing the affected path and checking regression history via `why` (or `git bisect` when a known-good commit exists).
 - Each pass, pick the probe or instrumentation that eliminates half the remaining search space.
 - Read actual runtime values; never guess program state from reading code alone.
 - After 2+ failed theories sharing one assumption, write that assumption down and test it directly (`../handoff/principles/attack-the-premise.md`).
@@ -31,7 +31,7 @@ Be scientific. Every code change must trace directly to runtime evidence. Specul
 ## 4. Fix root cause & prove on the original surface
 
 - Fix at the first point the system goes wrong (`../handoff/principles/fix-root-causes.md`). A defensive guard is only valid when the state it handles is legitimately possible.
-- Lock down the bug with a focused failing-first regression test per [tdd](../tdd/SKILL.md) when a cheap local test path exists.
+- Lock down the bug with a focused failing-first regression test per `tdd` when a cheap local test path exists.
 - Re-run the **exact original failing repro** (same surface, same conditions) and confirm it now passes.
 
 ## Reply

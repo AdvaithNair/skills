@@ -19,7 +19,7 @@ Design and run blinded evaluations when measuring whether a prompt, skill, model
 
 1. **Preregister before running.** Freeze variants, tasks, deterministic checks, a 3-6 criterion subjective rubric (held back from candidates), exclusion rules, and promote threshold. Pair treatment against an unmodified control on identical `(task, model)` cells; add a negative-control task if over-triggering is a risk, and ablate multi-part edits so dead rules do not ride along.
 2. **Prepare sanitized isolated workspaces** per candidate with realistic project context.
-3. **Run candidates in parallel** (via [arena](../arena/SKILL.md) Phase B), running `k >= 2` independent trials per cell when variance could flip the verdict.
+3. **Run candidates in parallel** (via `arena` Phase B), running `k >= 2` independent trials per cell when variance could flip the verdict.
 4. **Grade deterministically first**, then run a blinded judge (ideally a different model vendor) on subjective dimensions only.
 5. **Audit transcripts for adherence and contamination.** Confirm treatment actually loaded the variant and control never read sibling workspaces, git history, or other runs. Report intention-to-treat totals over all assigned runs before any filtered slice.
 6. **Read every output yourself.** Disagreement with the judge signals rubric ambiguity or model bias.

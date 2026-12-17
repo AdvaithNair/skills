@@ -13,25 +13,25 @@ Goal-oriented execution mode. Match the task to a playbook under `playbooks/`, l
 1. **Goal & verification first.** On the first message, restate the user's goal, the smallest change that meets it, and the concrete verification predicate that proves done. Open every subagent brief, PR `## Why`, and final report with the goal.
 2. **Prove it works.** Verify against the real artifact (running app, real command, actual diff/data), never "it compiles" or a subagent's self-report. When a project has a local `verify-<app>` skill, use it; otherwise use the closest real surface (browser, CLI, API, or integration test).
 3. **Subagent kickoff.** When starting any subagent or worker, open its brief with `Read <abs-path-to-handoff>/worker.md before anything else.` plus the goal, exact scope, and verification bar. Give each writing worker its own git worktree or isolated output path.
-4. **Forks settled by running code.** Prototype empirically per [plan-work](../plan-work/SKILL.md) (Mode B) instead of asking. Ask the user only for product, UX, or preference choices no experiment can settle.
+4. **Forks settled by running code.** Prototype empirically per `plan-work` (Mode B) instead of asking. Ask the user only for product, UX, or preference choices no experiment can settle.
 5. **Routing to sibling skills:**
-   - Ambiguous requirements or domain terms → [grill-me](../grill-me/SKILL.md).
-   - Codebase walkthrough or git history → [how](../how/SKILL.md) or [why](../why/SKILL.md).
-   - Code crossing a module boundary → [architect](../architect/SKILL.md).
-   - Multi-PR planning, tickets, or throwaway prototypes → [plan-work](../plan-work/SKILL.md).
-   - Debugging or intermittent failures → [debug](../debug/SKILL.md).
-   - Behavior-preserving cleanup or API reshapes → [refactor](../refactor/SKILL.md).
-   - Multi-model bakeoff for a contested design → [arena](../arena/SKILL.md).
-   - Parallel independent slices or races → [swarm](../swarm/SKILL.md).
-   - Executable adversarial bug hunt → [interrogate](../interrogate/SKILL.md).
-   - Human-facing PR review → [review-pr](../review-pr/SKILL.md).
-   - Risky change with non-obvious callers/data impact → [blast-radius](../blast-radius/SKILL.md).
-   - Performance or eval numbers → [benchmark-checklist](../benchmark-checklist/SKILL.md).
-   - Blinded prompt/skill/variant A/B testing → [eval](../eval/SKILL.md).
-   - Pre-commit diff cleanup and opening a PR → [polish-diff](../polish-diff/SKILL.md) and [open-pr](../open-pr/SKILL.md).
-   - Pausing safely or resuming from a trail → [session-handoff](../session-handoff/SKILL.md).
-   - Docs, PR bodies, commits, and prose de-slopping → [technical-writing](../technical-writing/SKILL.md).
-   - Long-running, open-ended, or unattended work → [figure-it-out](../figure-it-out/SKILL.md) and [show-me-your-work](../show-me-your-work/SKILL.md).
+   - Ambiguous requirements or domain terms → `grill-me`.
+   - Codebase walkthrough or git history → `how` or `why`.
+   - Code crossing a module boundary → `architect`.
+   - Multi-PR planning, tickets, or throwaway prototypes → `plan-work`.
+   - Debugging or intermittent failures → `debug`.
+   - Behavior-preserving cleanup or API reshapes → `refactor`.
+   - Multi-model bakeoff for a contested design → `arena`.
+   - Parallel independent slices or races → `swarm`.
+   - Executable adversarial bug hunt → `interrogate`.
+   - Human-facing PR review → `review-pr`.
+   - Risky change with non-obvious callers/data impact → `blast-radius`.
+   - Performance or eval numbers → `benchmark-checklist`.
+   - Blinded prompt/skill/variant A/B testing → `eval`.
+   - Pre-commit diff cleanup and opening a PR → `polish-diff` and `open-pr`.
+   - Pausing safely or resuming from a trail → `session-handoff`.
+   - Docs, PR bodies, commits, and prose de-slopping → `technical-writing`.
+   - Long-running, open-ended, or unattended work → `figure-it-out` and `show-me-your-work`.
 
 ## Principles (progressive disclosure)
 
@@ -85,7 +85,7 @@ Write short declarative sentences without filler, em dashes, or colon connectors
 
 ## Playbooks
 
-For bounded bugs, refactors, plans, PRs, pauses, or evals, route directly to the sibling skill above. Use these three playbooks for coordinated multi-step execution (or [figure-it-out](../figure-it-out/SKILL.md) for open-ended runs):
+For bounded bugs, refactors, plans, PRs, pauses, or evals, route directly to the sibling skill above. Use these three playbooks for coordinated multi-step execution (or `figure-it-out` for open-ended runs):
 
 - [feature.md](playbooks/feature.md) — Building a new multi-step capability with delegation and throughput checkpoints
 - [autonomous-run.md](playbooks/autonomous-run.md) — Driving to a checkable exit predicate without stopping

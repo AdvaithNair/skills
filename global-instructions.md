@@ -1,6 +1,6 @@
 # Always-on global instructions
 
-Include this baseline in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or Cursor User Rules so core engineering, verification, and brevity standards apply on every prompt without needing a slash command.
+Include this baseline in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/GEMINI.md`, or Cursor User Rules so core engineering, verification, and brevity standards apply on every prompt without needing a slash command.
 
 ```markdown
 ## Engineering defaults

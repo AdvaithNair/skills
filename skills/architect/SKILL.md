@@ -7,7 +7,7 @@ description: "Sketch two competing designs (types, state ownership, caller cost,
 
 Before writing code, trace every system the change touches, then sketch **two distinct shapes** for it (types, signatures, state ownership, module boundaries) and pick the one where each piece of state has one owner, each task has one supported way, and callers need to know least. Redesign instead of patching if workarounds repeat.
 
-For a large, high-stakes, or contested design, run [arena](../arena/SKILL.md) instead of sketching alone.
+For a large, high-stakes, or contested design, run `arena` instead of sketching alone.
 
 ## Compare caller cost
 

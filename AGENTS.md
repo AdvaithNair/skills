@@ -1,6 +1,6 @@
 # Repository guide
 
-This repository hosts 35 portable Agent Skills and an always-on global baseline for Claude Code, Codex, and Cursor.
+This repository hosts 35 portable Agent Skills and an always-on global baseline for Claude Code, Codex, Cursor, and Antigravity.
 
 ## Layout
 

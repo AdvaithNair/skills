@@ -16,7 +16,7 @@ Only pause when requested (never on "keep going" or "run until done").
 3. **Preserve state on disk.** Commit uncommitted edits as one clear `wip:` commit on the feature branch (if tests fail, state so in one line of the commit body).
 4. **Write a dated resume note** (e.g. `/tmp/<slug>-resume.md` or an ignored local plan note):
    - Date, time, and time zone.
-   - Goal, current state, branch/commit SHA, and links to existing decisions, tests, or [show-me-your-work](../show-me-your-work/SKILL.md) trails (link instead of copying).
+   - Goal, current state, branch/commit SHA, and links to existing decisions, tests, or `show-me-your-work` trails (link instead of copying).
    - Explicit **volatile facts** that can change before pickup (PR head SHA, running CI/jobs, external state).
    - Exact **next action** and which skill should run it.
    - Strip secrets and private data.

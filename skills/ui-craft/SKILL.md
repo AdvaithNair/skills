@@ -20,7 +20,7 @@ Read the project's product brief or design system first. Before laying out compo
 - **Respect the existing design system first.** Match existing tokens, spacing scale, typography, and component primitives. For greenfield work, establish one cohesive palette, type scale, and spacing rhythm before building screens.
 - **Avoid generic AI UI slop:** no gratuitous purple-to-blue gradients, no identical stacked glass/shadow cards wrapping every piece of text, no decorative icons/badges that carry no information, no walls of equal-weight KPI boxes.
 - **Hierarchy through restraint:** use typography scale, weight, alignment, whitespace, and contrast—not extra borders and nested containers—to separate sections.
-- **Native web platform first:** consult [modern-web-guidance](../modern-web-guidance/SKILL.md) for dialogs, popovers, forms, anchor positioning, container queries, and CSS transitions before pulling in heavy JS libraries.
+- **Native web platform first:** consult `modern-web-guidance` for dialogs, popovers, forms, anchor positioning, container queries, and CSS transitions before pulling in heavy JS libraries.
 
 ## 3. Complete every real state
 
@@ -36,4 +36,4 @@ Never ship happy-path-only UI. Explicitly design and verify:
 - Render the actual page in a real browser (using a project `verify-<app>` skill, Playwright, or browser preview tools).
 - Walk through the flow as a first-time user to spot the first confusing or misaligned step, inspect real screenshots across viewports and states, and fix visual issues directly.
 - When migrating an existing component for **visual parity**, capture baseline screenshots *before* editing and verify via pixel/visual diff—never modify the baseline to force a pass.
-- Run [web-design-guidelines](../web-design-guidelines/SKILL.md) for a final accessibility and interaction audit before shipping.
+- Run `web-design-guidelines` for a final accessibility and interaction audit before shipping.

@@ -12,7 +12,7 @@ Turn multi-step or multi-PR work into an auditable execution plan—or settle an
 **The plan is the deliverable. Do not implement until approved.**
 
 1. **Skip if tiny.** If the work is 1-2 files with an obvious approach, say so and skip multi-phase planning.
-2. **Settle open questions first.** Settle empirical/technical forks via Mode B below; flag product or preference choices explicitly as open decisions (or suggest [grill-me](../grill-me/SKILL.md)) before drafting tickets.
+2. **Settle open questions first.** Settle empirical/technical forks via Mode B below; flag product or preference choices explicitly as open decisions (or suggest `grill-me`) before drafting tickets.
 3. **Sequence into verifiable units (`../handoff/principles/sequence-verifiable-units.md`):**
    - Open with agreed scope, explicit exclusions, PR/ticket IDs in landing order, and the dependency graph (independent vs blocked units, and files each touches).
    - Give every unit an **observable user outcome** and **explicit verification checkboxes**: automated/unit check, live real-surface check (exact scenario + pass predicate), and performance check where relevant (metric, baseline, failure threshold).
