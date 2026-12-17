@@ -2,81 +2,80 @@
 
 A collection of 35 portable Agent Skills and a short always-on baseline I use for development across Claude Code, Codex, Cursor, and Antigravity. Designed so you can build normally and let the agent automatically pull in the right discipline, verification, and domain checks with no build step.
 
-## How the three tiers work
-
-1. **Included in every prompt (always on):** [global-instructions.md](global-instructions.md) (~20 lines). Enforces compact replies, goal and verification first, real-artifact proof, root causes, subtract-first cleanup, fail-closed defaults, and pausing before irreversible actions on every turn.
-2. **Auto-discoverable (25 skills):** Only their one-line descriptions sit in the agent's catalog (~3,600 chars total). The agent automatically loads the full `SKILL.md` on demand whenever your prompt matches (debugging, refactoring, architecture, planning, PR opening/review, migrations, UI, security, evals, benchmarks, repo setup, TypeScript, modern web APIs). Web and TypeScript skills stay dormant in C++, Python, or robotics repos.
-3. **Manual-only (10 skills, `disable-model-invocation: true`):** Never fire unasked. Reserved for high-cost multi-agent fan-outs, interactive interview modes, heavyweight orchestrators, and opt-in React deep-dives. Every manual-only skill is flagged below.
-
 ## Quick start
 
-Clone this repo and link `skills/` to your tools.
-
-### Option A: Direct symlink (Linux, macOS, WSL, no extra tools)
-
-Run from the repository root for whichever tool(s) you use:
+Requires Node.js. Works on macOS, Linux, and Windows via [skills.sh](https://skills.sh/) (no git clone needed).
 
 ```sh
-# Claude Code
-mkdir -p ~/.claude/skills && ln -sfn "$PWD"/skills/* ~/.claude/skills/
+# Install into the current repo only (interactive picker; add --skill '*' for all 35)
+npx skills add AdvaithNair/skills
 
-# Codex
-mkdir -p ~/.agents/skills && ln -sfn "$PWD"/skills/* ~/.agents/skills/
-
-# Cursor
-mkdir -p ~/.cursor/skills && ln -sfn "$PWD"/skills/* ~/.cursor/skills/
-
-# Antigravity
-mkdir -p ~/.gemini/config/skills && ln -sfn "$PWD"/skills/* ~/.gemini/config/skills/
+# Or install globally across all repos
+npx skills add AdvaithNair/skills -g
 ```
 
-### Option B: Skillshare (multi-tool sync)
+### Stay up to date
+
+```sh
+npx skills update        # current repo (add -g for global)
+```
+
+Re-run `npx skills add AdvaithNair/skills` (or with `-g`) whenever new skills are added to this repo.
+
+### Add the always-on baseline (recommended)
+
+Copy the short snippet in [global-instructions.md](global-instructions.md) into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/GEMINI.md`, or Cursor User Rules (or append it to a project's `AGENTS.md` for a single repo). This enables compact replies and verification defaults on every prompt.
+
+<details>
+<summary>Alternative installs (Skillshare or direct symlinks without Node.js)</summary>
+
+#### Skillshare (tracks edits, additions, and deletions)
 
 ```sh
 brew install skillshare
-skillshare init --source "$PWD/skills" --targets codex,claude \
-  --mode merge --no-copy --no-git --no-skill
-# Optional: add Antigravity (Cursor already reads ~/.claude/skills and ~/.agents/skills)
-mkdir -p ~/.gemini/config/skills && skillshare target add antigravity ~/.gemini/config/skills
-skillshare sync --dry-run && skillshare sync
+skillshare install AdvaithNair/skills --track
+skillshare sync
 ```
 
-Keep only the tools you use in `--targets`.
-
-### Option C: Per-project install (single repo only)
-
-To keep skills scoped to one repository instead of installing globally, run from your target project root (replace `/path/to/skills` with your clone path):
+Update later:
 
 ```sh
-# Direct symlink (Claude Code, Codex & Antigravity, Cursor)
-mkdir -p .claude/skills && ln -sfn /path/to/skills/skills/* .claude/skills/
-mkdir -p .agents/skills && ln -sfn /path/to/skills/skills/* .agents/skills/
-mkdir -p .cursor/skills && ln -sfn /path/to/skills/skills/* .cursor/skills/
+skillshare update --all --prune && skillshare sync
 ```
 
-Or with Skillshare project mode:
+For a single repo, pass `-p` to `install`, `update`, and `sync`. To add Antigravity as a target: `mkdir -p ~/.gemini/config/skills && skillshare target add antigravity ~/.gemini/config/skills`.
+
+#### Direct symlinks (no Node.js or Homebrew required)
+
+Clone this repo, then link `skills/` globally:
 
 ```sh
-skillshare init -p --source /path/to/skills/skills --targets codex,claude,cursor \
-  --mode merge --no-copy --no-git --no-skill
-skillshare sync -p
+git clone https://github.com/AdvaithNair/skills.git ~/.advaith-skills
+
+# Run whichever line(s) match your tools
+mkdir -p ~/.claude/skills && ln -sfn ~/.advaith-skills/skills/* ~/.claude/skills/
+mkdir -p ~/.agents/skills && ln -sfn ~/.advaith-skills/skills/* ~/.agents/skills/
+mkdir -p ~/.cursor/skills && ln -sfn ~/.advaith-skills/skills/* ~/.cursor/skills/
+mkdir -p ~/.gemini/config/skills && ln -sfn ~/.advaith-skills/skills/* ~/.gemini/config/skills/
 ```
 
-Tip: add `.claude/skills/`, `.agents/skills/`, and `.cursor/skills/` to your project's `.git/info/exclude` (or `.gitignore`) if you don't want to commit symlinked skills into a shared repo.
+For a single repo, run from your project root using `.claude/skills/`, `.agents/skills/`, or `.cursor/skills/` instead (and add those paths to `.git/info/exclude` if you don't want to commit them). Pull updates with `git -C ~/.advaith-skills pull` and re-run the `ln -sfn` line if new skills are added.
 
-### Install the always-on baseline (recommended)
-
-Copy the snippet in [global-instructions.md](global-instructions.md) into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/GEMINI.md`, or Cursor User Rules (or append it to your project's root `AGENTS.md` for a repo-only setup). This gives you compact replies and universal verification defaults on every prompt.
+</details>
 
 ## First 2 minutes in any repo
 
-1. **Set up your project once:** run `"init agent setup for this repo"` (`init-agent-repo` loads automatically to write a clean `AGENTS.md` with your real build and test commands).
-2. **Give your agent a way to prove work:** run `"create a verification skill for this app"` (`verify-app` builds a local harness to launch and test your app, CLI, or simulator).
-3. **Build normally:** ask `"debug why this loop is flaky"` or `"refactor this module without changing behavior"` and the matching skill loads automatically. Reach for `/grill-me` before ambiguous work, `/handoff` for coordinated multi-step features, or `/figure-it-out` for open-ended runs.
+1. **Set up your project once:** ask `"init agent setup for this repo"` (`init-agent-repo` loads automatically and writes a lean `AGENTS.md` with verified build and test commands).
+2. **Give your agent a way to prove work:** ask `"create a verification skill for this app"` (`verify-app` creates a local harness to launch and test your app, CLI, or simulator).
+3. **Build normally:** ask `"debug why this loop is flaky"` or `"refactor this module without changing behavior"` and the matching skill loads automatically. Call `/grill-me` before ambiguous work, `/handoff` for multi-step features, or `/figure-it-out` for open-ended runs.
+
+## How the three tiers work
+
+1. **Always on (every prompt):** [global-instructions.md](global-instructions.md) (~20 lines). Enforces compact replies, goal and verification first, real-artifact proof, root causes, subtract-first cleanup, fail-closed defaults, and pausing before irreversible actions.
+2. **Auto-discoverable (25 skills):** Only one-line descriptions sit in the agent's catalog (~3,600 chars total). The full `SKILL.md` loads on demand when your prompt matches. Web and TypeScript skills stay dormant in C++, Python, or robotics repos.
+3. **Manual-only (10 skills, `disable-model-invocation: true`):** Never fire unasked. Reserved for high-cost multi-agent fan-outs, interview modes, heavyweight orchestrators, and opt-in React deep-dives.
 
 ## Manual-only skills (invoke explicitly)
-
-These 10 skills set `disable-model-invocation: true` so they never burn extra tokens or interrupt coding unexpectedly:
 
 | Group | Skills | Why manual-only |
 | --- | --- | --- |
@@ -154,10 +153,10 @@ These 10 skills set `disable-model-invocation: true` so they never burn extra to
 
 ## Customizing and validating
 
-Edit any skill under `skills/` (or create one with `author-skill`), then validate and sync:
+Edit any skill under `skills/` (or create one with `author-skill`), then run the validation suite:
 
 ```sh
-python3 validate.py && skillshare sync
+python3 validate.py
 ```
 
 `validate.py` verifies flat directory layout, uppercase `SKILL.md` casing, frontmatter and auto-discovery budgets, relative link resolution, cross-tool portability, and bundled helper scripts.
